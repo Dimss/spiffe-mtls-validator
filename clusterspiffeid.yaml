@@ -1,0 +1,15 @@
+apiVersion: spire.spiffe.io/v1alpha1
+kind: ClusterSPIFFEID
+metadata:
+  name: spiffe-http-tool-server
+spec:
+  className: spire-server-spire
+  fallback: true
+  federatesWith:
+    - cluster-b
+  hint: default
+  podSelector:
+    matchLabels:
+      app: "spiffe-http-tool"
+  spiffeIDTemplate: spiffe://{{ .TrustDomain }}/ns/{{ .PodMeta.Namespace }}/sa/{{
+    .PodSpec.ServiceAccountName }}

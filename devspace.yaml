@@ -1,0 +1,31 @@
+version: v2beta1
+name: devspace
+dev:
+  app:
+    workingDir: /go/src/github.com/Dimss/ztwim-eval/spiffe-http
+    labelSelector:
+      app: "spiffe-http-tool"
+    container: app
+    devImage: golang:1.25.5-bookworm
+    sync:
+      - path: ./:./
+        waitInitialSync: true
+        printLogs: true
+        polling: true
+        disableDownload: true
+      - path: ./devspace_start.sh
+        printLogs: true
+        waitInitialSync: true
+        polling: true
+    terminal:
+      command: ./devspace_start.sh
+    ssh:
+      enabled: true
+    ports:
+      - port: "2345"
+
+
+
+# k exec -it client-6d5d566c7d-62qd2 --  /opt/spire/bin/spire-agent api fetch jwt -audience=bookinfoapp -output=json -socketPath=/run/secrets/workload-spiffe-uds/socket | jq -r .[0].svids[0].svid
+
+
